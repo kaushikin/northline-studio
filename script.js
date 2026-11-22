@@ -6,17 +6,29 @@ window.addEventListener("scroll", () => {
   nav?.classList.toggle("scrolled", window.scrollY > 12);
 });
 
-menuBtn?.addEventListener("click", () => {
-  const open = mobileNav.classList.toggle("open");
-  menuBtn.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+function setMenu(open, returnFocus = false) {
+  if (!mobileNav || !menuBtn) return;
+  mobileNav.classList.toggle("open", open);
+  menuBtn.innerHTML = open ? '<span aria-hidden="true">×</span>' : '<span aria-hidden="true">☰</span>';
   menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  menuBtn.setAttribute("aria-expanded", String(open));
+  if (open) mobileNav.querySelector("a")?.focus();
+  if (returnFocus) menuBtn.focus();
+}
+menuBtn?.addEventListener("click", () => setMenu(!mobileNav.classList.contains("open")));
+mobileNav?.querySelectorAll("a").forEach(el => el.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", event => {
+  if (!mobileNav?.classList.contains("open")) return;
+  if (event.key === "Escape") { event.preventDefault(); setMenu(false, true); }
+  if (event.key === "Tab") {
+    const controls = [menuBtn, ...mobileNav.querySelectorAll("a[href]")];
+    const first = controls[0], last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
 });
-
-mobileNav?.querySelectorAll("[data-close], a").forEach((el) => {
-  el.addEventListener("click", () => {
-    mobileNav.classList.remove("open");
-    if (menuBtn) menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
-  });
+window.addEventListener("resize", () => {
+  if (menuBtn && getComputedStyle(menuBtn).display === "none") setMenu(false);
 });
 
 const form = document.getElementById("quoteForm");
@@ -26,6 +38,7 @@ form?.addEventListener("submit", (e) => {
   const phone = document.getElementById("phone").value.trim();
   const need = document.getElementById("need").value;
   const location = document.getElementById("location")?.value || "";
+  const language = document.getElementById("language")?.value || "";
   const msg = document.getElementById("msg").value.trim();
   const text = [
     "Hi Northline, I want a quote.",
@@ -33,6 +46,7 @@ form?.addEventListener("submit", (e) => {
     `Phone: ${phone}`,
     `Need: ${need}`,
     location ? `Location: ${location}` : "",
+    language ? `Language: ${language}` : "",
     msg ? `Brief: ${msg}` : "",
   ].filter(Boolean).join("\n");
   window.open(`https://wa.me/919483874076?text=${encodeURIComponent(text)}`, "_blank", "noopener");
