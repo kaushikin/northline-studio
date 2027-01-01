@@ -8,18 +8,18 @@
 <main><strong>INDIA　/　FREE PILOT</strong>
 <h1>Find work that fits.</h1>
 <p lang="ta">உங்கள் திறமைக்கு ஏற்ற வேலைகளைத் தேடுங்கள்.</p>
-<p id="privacy">Search employer listings directly. Your résumé text stays in this browser. No sign-up or payment.</p>
+<p id="privacy">Search employer listings directly. Select a résumé to extract skills on this device. Free search. No payment.</p>
 <div id="account"></div>
 <section><aside><form id="filters"><h2>Your preferences</h2>
 <label>Role or keyword<input name="role" placeholder="e.g. support, audit"></label>
 <label>Location<input name="city" placeholder="All India, Chennai or remote"></label>
 <label>Years of experience<input name="years" min="0" max="60" type="number" placeholder="Any"></label>
-<label id="upload" hidden>Résumé • text PDF or DOCX<input id="file" type="file" accept=".pdf,.docx"></label>
+<label id="upload" hidden>Résumé • text PDF or DOCX up to 5 MB<input id="file" type="file" accept=".pdf,.docx"></label>
 <label>Paste résumé text or list your skills<textarea rows="4" id="skills" placeholder="Excel, SQL, HR, Workday…"></textarea></label>
 <small>Leave out names, phone numbers and contact details.</small><p id="analysis"></p>
 <button>Find matches →</button></form>
 <div id="actions"></div><small id="status" role="status"></small></aside>
 <div id="results"><h2 id="count" aria-live="polite">Checking employers…</h2><p id="feeds"></p><div id="list"></div><button id="more" hidden>Show more</button></div></section>
 <p>Skill overlap is a guide. Check experience, work location and availability on the employer page. No job or interview guarantee. Anpavaam is independent of these employers.</p></main>
-<script src="./match.js"></script>
+<script src="./match.js"></script><script src="./intake.js"></script>
 </html>
