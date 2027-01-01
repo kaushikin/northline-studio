@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Confirm your trial | Anpavaam Jobs</title>
+<style>*{box-sizing:border-box}body{background:#f5f6f0;color:#103b34;font:17px/1.55 system-ui;margin:0;padding:8vh 5%}main{max-width:520px;margin:auto;background:white;border:1px solid #dbe2db;border-radius:22px;padding:clamp(20px,6vw,42px)}h1{font:38px/1.1 Georgia}b{color:#106459}button{font:inherit;font-weight:bold;background:#106459;color:white;border:none;border-radius:9px;padding:14px;width:100%;margin:8px 0 18px}a{color:#106459}textarea{display:block;font:inherit;width:100%;margin-top:10px}summary{cursor:pointer}details{margin:20px 0}#error{color:#933621}</style>
+<main><b>◈ Anpavaam Jobs</b><h1 id="title">Confirm your trial</h1><p id="info" role="status"></p>
+<button hidden id="go">Start free trial</button>
+<details id="old"><summary>Did your email link open a Google error?</summary><p>Copy the first confirmation link from your email. Paste it here privately. The link is checked on this device.</p><textarea aria-label="Confirmation link" rows="3" id="link" autocomplete="off" spellcheck="false"></textarea><button id="read">Check confirmation link</button></details>
+<p id="error" role="alert"></p><a href="/jobs/">Return to job search →</a></main>
+<script>
+const el=id=>document.getElementById(id),btn=el('go'),note=el('info'),title=el('title');
+let auth;
+function start(params){
+ const action=params.get('action'),token=params.get('token');
+ if(!['verify','remove'].includes(action)||!/^[a-f0-9]{64}$/.test(token||''))throw Error();
+ auth={action,token};btn.hidden=false;el('old').hidden=true;el('error').textContent='';
+ if(action==='remove'){title.textContent='Stop alerts?';note.textContent='This will delete your job alert profile and stop future emails.';btn.textContent='Stop alerts and delete profile'}
+ else note.textContent='Get new job matches around 8 AM IST for three mornings. No matches means no email. No payment or automatic renewal.';
+}
+const fragment=location.hash.slice(1);history.replaceState(null,'',location.pathname);
+try{start(new URLSearchParams(fragment))}catch{el('old').open=true;note.textContent='Open the link in your confirmation email or use the box below.'}
+el('read').onclick=()=>{
+ try{let u=new URL(el('link').value.replace(/\s/g,''));if(u.origin+u.pathname!=='https://script.google.com/macros/s/AKfycbxbzMos8jmj34OQcYbp4a4bF35WJTZE8NsR_siR7b-1lifEiLqxsxsyQy3H7pp8qVw8/exec'||u.searchParams.get('action')!=='verify')throw Error();start(u.searchParams)}
+ catch{el('error').textContent='Use the complete first link from the original Anpavaam Jobs email.'}
+ finally{el('link').value=''}
+};
+btn.onclick=async()=>{
+ btn.disabled=true;el('error').textContent='';
+ try{const result=await fetch('/api/trial',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(auth)});
+ const code=(await result.json()).status;
+ const messages={expired:['Link expired or already used','If you confirmed earlier, no further action is needed. Otherwise request a new trial after the original link expires in 24 hours.'],active:['Your trial is active','Watch for new matches around 8 AM IST. Check Spam or Junk if you miss an email.'],deleted:['Alerts stopped','Your trial profile has been deleted.']};
+ if(!messages[code])throw Error();
+ [title.textContent,note.textContent]=messages[code];auth=null;btn.hidden=true
+ }catch{el('error').textContent='Could not confirm the result. Please try again.';btn.disabled=false}
+};
+</script></html>
