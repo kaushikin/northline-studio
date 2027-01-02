@@ -10,7 +10,7 @@ form.innerHTML=`<hr><h3>Try 3 mornings free</h3><p>Individual job alerts around 
 <p><b>Check Spam or Junk</b> if the confirmation is missing. If you requested it and recognise anpavaam@gmail.com, mark it as “Not spam”.</p><small lang="ta">இமெயில் வரலையா? Spam அல்லது Junk ஃபோல்டரையும் பாருங்க.</small><p><a href="/jobs/confirm/">Confirmation link not opening?</a></p><button>Request confirmation email</button><small>Limited to 20 profiles. No placement guarantee.</small>`;
 $('actions').append(form);
 function review(){
- const p=prefs();p.skills=extract(p.skills).join(', ');if($('review'))$('review').textContent=[p.role,p.city,p.years?p.years+' yrs':'',p.skills].filter(Boolean).join(' • ');return p
+ const p=prefs();p.skills=extract(p.skills).join(', ');if($('review'))$('review').textContent=[p.role,p.city,p.senior==='yes'?'10+ minimum only':'',p.years?p.years+' yrs':'',p.skills].filter(Boolean).join(' • ');return p
 }
 f.addEventListener('input',review);new MutationObserver(review).observe($('analysis'),{childList:true});review();
 form.onsubmit=async e=>{

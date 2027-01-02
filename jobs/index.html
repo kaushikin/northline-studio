@@ -14,12 +14,13 @@
 <label>Role or keyword<input name="role" placeholder="e.g. support, audit"></label>
 <label>Location<input name="city" placeholder="All India, Chennai or remote"></label>
 <label>Years of experience<input name="years" min="0" max="60" type="number" placeholder="Any"></label>
+<label><input type="checkbox" style="width:auto;display:inline" name="senior" value="yes"> Only jobs requiring at least 10 years</label><small>Enter your actual years of experience. Jobs without a clear minimum are excluded when selected.</small>
 <label id="upload" hidden>Résumé • text PDF or DOCX up to 5 MB<input id="file" type="file" accept=".pdf,.docx"></label>
 <label>Paste résumé text or list your skills<textarea rows="4" id="skills" placeholder="Excel, SQL, HR, Workday…"></textarea></label>
 <small>Leave out names, phone numbers and contact details.</small><p id="analysis"></p>
 <button>Find matches →</button></form>
 <div id="actions"></div><small id="status" role="status"></small></aside>
-<div id="results"><h2 id="count" aria-live="polite">Checking employers…</h2><p id="feeds"></p><div id="list"></div><button id="more" hidden>Show more</button></div></section>
+<div id="results"><h2 id="count" aria-live="polite">Checking employers…</h2><p id="feeds"></p><details><summary>Search other job portals</summary><p>External searches only. Enter your role and location and choose the experience filter on each site. These listings are not included in verified alerts.</p><a target="_blank" rel="noopener noreferrer" href="https://www.naukri.com/">Naukri</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/jobs/">LinkedIn</a> · <a target="_blank" rel="noopener noreferrer" href="https://in.indeed.com/">Indeed</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.foundit.in/">Foundit</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.shine.com/">Shine</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.glassdoor.co.in/Job/">Glassdoor</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.instahyre.com/">Instahyre</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.iimjobs.com/">iimjobs</a> · <a target="_blank" rel="noopener noreferrer" href="https://cutshort.io/">Cutshort</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.ncs.gov.in/">National Career Service</a></details><div id="list"></div><button id="more" hidden>Show more</button></div></section>
 <p>Skill overlap is a guide. Check experience, work location and availability on the employer page. No job or interview guarantee. Anpavaam is independent of these employers.</p></main>
 <script src="./match.js"></script><script src="./intake.js"></script><script src="./trial.js"></script>
 </html>

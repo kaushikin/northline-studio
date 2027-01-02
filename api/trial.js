@@ -6,6 +6,7 @@ module.exports=async(req,res)=>{
  const src=req.body||{}, a=src.action, b=new URLSearchParams();
  if(a==='join'||a==='update'){
  if(a==='update'){if(!/^[a-f0-9]{64}$/.test(src.token||''))return res.status(400).json({status:'invalid'});b.set('token',src.token)}
+ b.set('senior',src.senior==='yes'?'yes':'no');
  b.set('firstName',typeof src.firstName==='string'?src.firstName.slice(0,40):'');
  for(const k of ['city','years','role','skills',...(a==='join'?['email','consent']:[])]){
  if(typeof src[k]!=='string'||src[k].length>1200)return res.status(400).json({status:'invalid'});

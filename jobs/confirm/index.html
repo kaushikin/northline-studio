@@ -7,7 +7,7 @@
 <label>Target role<input name="role" required maxlength="80"></label>
 <label>City or All India<input name="city" required maxlength="60"></label>
 <label>Years of experience<input name="years" type="number" min="0" max="60" required></label>
-<label>Skills (e.g. HR, Excel, recruitment)<textarea name="skills" maxlength="1000" required></textarea></label></form>
+<label><input type="checkbox" style="width:auto;display:inline" name="senior" value="yes"> Only jobs requiring at least 10 years</label><small>Enter your actual years of experience. Jobs without a clear minimum are excluded when selected.</small><label>Skills (e.g. HR, Excel, recruitment)<textarea name="skills" maxlength="1000" required></textarea></label></form>
 <button hidden id="go">Start free trial</button>
 <details id="old"><summary>Did your email link open a Google error?</summary><p>Copy the first confirmation link from your email. Paste it here privately. The link is checked on this device.</p><textarea aria-label="Confirmation link" rows="3" id="link" autocomplete="off" spellcheck="false"></textarea><button id="read">Check confirmation link</button></details>
 <p id="error" role="alert"></p><a href="/jobs/">Return to job search →</a></main>
@@ -30,7 +30,7 @@ el('read').onclick=()=>{
 };
 btn.onclick=async()=>{
  if(auth.action==='update'){
- if(!el('prefs').reportValidity())return;
+ el('prefs').elements.years.min=el('prefs').elements.senior.checked?'10':'0';auth.senior='no';if(!el('prefs').reportValidity())return;
  Object.assign(auth,Object.fromEntries(new FormData(el('prefs'))))
  }
  btn.disabled=true;el('error').textContent='';
